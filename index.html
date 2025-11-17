@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Life Flow - Assistente Pessoal Inteligente</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Pequenas customizações para deixar mais idêntico ao layout do Figma */
+    .card { border-radius: 10px; border: 1px solid rgba(0,0,0,0.06); background: #fff; }
+    .shadow-soft { box-shadow: 0 6px 18px rgba(16,24,40,0.04); }
+    .progress-track { background: #f1f2f4; height: 8px; border-radius: 6px; }
+    .progress-fill { height: 8px; border-radius: 6px; background: linear-gradient(90deg,#0f172a,#0b1020); }
+    .small-muted { font-size: 12px; color: #6b7280 }
+    /* barra inferior arredondada */
+    .bottom-nav { height: 72px }
+    /* central column width idêntico ao design */
+    @media (min-width: 1024px){
+      #app { max-width: 420px }
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen">
+  <div id="app" class="mx-auto p-6 pt-8 relative">
+    <header class="mb-6 text-center">
+      <div class="text-xs text-gray-500">Life Flow - Assistente Pessoal Inteligente</div>
+    </header>
+
+    <!-- TELA: Início -->
+    <main id="screen-home" class="screen">
+      <section class="card shadow-soft p-4 mb-4">
+        <div class="text-xs text-gray-500">Seu Estado Atual</div>
+        <div class="mt-3 text-center">
+          <div class="text-2xl font-semibold">71%</div>
+          <div class="text-sm text-green-600 mt-1">Energia Geral</div>
+          <div class="mt-3">
+            <div class="progress-track w-full">
+              <div class="progress-fill" style="width:71%"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card shadow-soft p-4 mb-4">
+        <div class="text-xs text-gray-500">Níveis Detalhados</div>
+        <div class="mt-3 space-y-3">
+          <div>
+            <div class="flex justify-between text-sm small-muted"><span>Físico</span><span>75%</span></div>
+            <div class="progress-track mt-2"><div class="progress-fill" style="width:75%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm small-muted"><span>Mental</span><span>60%</span></div>
+            <div class="progress-track mt-2"><div class="progress-fill" style="width:60%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm small-muted"><span>Emocional</span><span>80%</span></div>
+            <div class="progress-track mt-2"><div class="progress-fill" style="width:80%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm small-muted"><span>Motivação</span><span>70%</span></div>
+            <div class="progress-track mt-2"><div class="progress-fill" style="width:70%"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card shadow-soft p-4 mb-4">
+        <div class="text-xs text-gray-500 mb-2">Humor Atual</div>
+        <div class="flex gap-2 flex-wrap">
+          <button class="px-3 py-1 text-sm rounded-full border">Energizado</button>
+          <button class="px-3 py-1 text-sm rounded-full border bg-gray-900 text-white">Focado</button>
+          <button class="px-3 py-1 text-sm rounded-full border">Relaxado</button>
+          <button class="px-3 py-1 text-sm rounded-full border">Criativo</button>
+        </div>
+      </section>
+
+      <section class="card shadow-soft p-4 mb-24">
+        <div class="text-xs text-gray-500 mb-3">Sugestões Inteligentes</div>
+        <div class="space-y-4">
+          <!-- suggestion card -->
+          <div class="p-3 border rounded-md">
+            <div class="flex justify-between items-start">
+              <div>
+                <div class="text-sm font-medium">Brainstorm para novo projeto</div>
+                <div class="text-xs text-gray-500">Sugestão com base em seu estado atual</div>
+              </div>
+              <div class="text-xs text-green-600 font-semibold">Alto</div>
+            </div>
+            <div class="mt-3 flex gap-2">
+              <button class="flex-1 py-2 rounded-md bg-gray-900 text-white">Começar</button>
+              <button class="px-3 py-2 rounded-md border">Mais tarde</button>
+            </div>
+          </div>
+
+          <div class="p-3 border rounded-md">
+            <div class="flex justify-between items-start">
+              <div>
+                <div class="text-sm font-medium">Revisar rotina do projeto</div>
+                <div class="text-xs text-gray-500">Ajustes para manter foco</div>
+              </div>
+              <div class="text-xs text-yellow-600 font-semibold">Médio</div>
+            </div>
+            <div class="mt-3 flex gap-2">
+              <button class="flex-1 py-2 rounded-md bg-gray-900 text-white">Começar</button>
+              <button class="px-3 py-2 rounded-md border">Mais tarde</button>
+            </div>
+          </div>
+
+          <div class="p-3 border rounded-md">
+            <div class="flex justify-between items-start">
+              <div>
+                <div class="text-sm font-medium">Fazer exercícios de respiração</div>
+                <div class="text-xs text-gray-500">Para reduzir estresse</div>
+              </div>
+              <div class="text-xs text-green-600 font-semibold">Baixo</div>
+            </div>
+            <div class="mt-3 flex gap-2">
+              <button class="flex-1 py-2 rounded-md bg-gray-900 text-white">Começar</button>
+              <button class="px-3 py-2 rounded-md border">Mais tarde</button>
+            </div>
+          </div>
+
+          <div class="p-3 border rounded-md">
+            <div class="flex justify-between items-start">
+              <div>
+                <div class="text-sm font-medium">Organizar espaço de trabalho</div>
+                <div class="text-xs text-gray-500">Tempo estimado: 10–20 min</div>
+              </div>
+              <div class="text-xs text-green-600 font-semibold">Baixo</div>
+            </div>
+            <div class="mt-3 flex gap-2">
+              <button class="flex-1 py-2 rounded-md bg-gray-900 text-white">Começar</button>
+              <button class="px-3 py-2 rounded-md border">Mais tarde</button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- TELA: Habitos -->
+    <main id="screen-habits" class="screen hidden">
+      <section class="card shadow-soft p-4 mb-4">
+        <div class="flex justify-between items-center">
+          <div>
+            <div class="text-sm font-medium">Hábitos de Hoje</div>
+            <div class="text-xs text-gray-500">2/5 concluídos</div>
+          </div>
+          <div class="text-xs text-gray-500">40% do dia</div>
+        </div>
+        <div class="mt-3 space-y-4">
+          <!-- habit item -->
+          <div class="p-3 border rounded-md">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-sm font-medium">Beber água</div>
+                <div class="text-xs text-gray-500">12 dias</div>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-36 progress-track"><div class="progress-fill" style="width:62%"></div></div>
+                <div class="text-xs">5/8</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 border rounded-md bg-gray-900 text-white">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-sm font-medium">Exercitar-se</div>
+                <div class="text-xs">7 dias • hoje</div>
+              </div>
+              <div class="text-xs">1/1</div>
+            </div>
+          </div>
+
+          <div class="p-3 border rounded-md">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-sm font-medium">Meditar</div>
+                <div class="text-xs text-gray-500">3 dias</div>
+              </div>
+              <div class="text-xs">0/1</div>
+            </div>
+          </div>
+
+          <div class="p-3 border rounded-md">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-sm font-medium">Ler</div>
+                <div class="text-xs text-gray-500">5 dias</div>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-36 progress-track"><div class="progress-fill" style="width:50%"></div></div>
+                <div class="text-xs">15/30</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 border rounded-md bg-gray-900 text-white">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-sm font-medium">Dormir 8h</div>
+                <div class="text-xs">15 dias • ontem</div>
+              </div>
+              <div class="text-xs">1/1</div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- TELA: Insights -->
+    <main id="screen-insights" class="screen hidden">
+      <section class="card shadow-soft p-4 mb-4">
+        <div class="text-sm font-medium">Insights da Semana</div>
+        <div class="mt-3 space-y-3 text-sm small-muted">
+          <div class="flex justify-between"><div>Pico de Energia</div><div class="text-green-600">+15%</div></div>
+          <div class="flex justify-between"><div>Produtividade</div><div class="text-green-600">85%</div></div>
+          <div class="flex justify-between"><div>Foco Médio</div><div class="text-red-500">-12%</div></div>
+          <div class="flex justify-between"><div>Energia Física</div><div class="text-green-600">Tarde</div></div>
+        </div>
+      </section>
+
+      <section class="card shadow-soft p-4 mb-24">
+        <div class="text-sm font-medium">Visão da Semana</div>
+        <div class="mt-4 space-y-3 text-xs small-muted">
+          <!-- dias com barras coloridas -->
+          <div class="flex items-center justify-between"><div class="w-16">Seg</div>
+            <div class="flex-1 ml-3">
+              <div class="flex gap-1 items-center">
+                <div class="h-2 w-1/3 bg-blue-400 rounded"></div>
+                <div class="h-2 w-1/4 bg-green-400 rounded"></div>
+                <div class="h-2 w-1/6 bg-indigo-400 rounded"></div>
+              </div>
+            </div>
+            <div class="w-16 text-right">Prod • Energia • Foco</div>
+          </div>
+          <!-- repetir para outros dias -->
+          <div class="flex items-center justify-between"><div class="w-16">Ter</div>
+            <div class="flex-1 ml-3"><div class="flex gap-1 items-center"><div class="h-2 w-1/4 bg-blue-400 rounded"></div><div class="h-2 w-1/4 bg-green-400 rounded"></div><div class="h-2 w-1/5 bg-indigo-400 rounded"></div></div></div>
+            <div class="w-16 text-right"> </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- TELA: Perfil -->
+    <main id="screen-profile" class="screen hidden">
+      <section class="card shadow-soft p-4 mb-4">
+        <div class="flex items-center gap-4">
+          <div class="h-12 w-12 rounded-full bg-gray-800 text-white flex items-center justify-center">M</div>
+          <div>
+            <div class="font-medium">Maria Silva</div>
+            <div class="text-xs text-gray-500">Usando há 30 dias</div>
+          </div>
+        </div>
+        <div class="mt-4 grid grid-cols-2 gap-4 text-center">
+          <div>
+            <div class="text-2xl font-semibold">47</div>
+            <div class="text-xs text-gray-500">Hábitos concluídos</div>
+          </div>
+          <div>
+            <div class="text-2xl font-semibold">12</div>
+            <div class="text-xs text-gray-500">Dias de sequência</div>
+          </div>
+        </div>
+        <div class="mt-4">
+          <button class="w-full py-2 rounded-md bg-gray-900 text-white">🏆 Foco Master</button>
+          <button class="w-full mt-2 py-2 rounded-md border">⚡ Energia consistente</button>
+        </div>
+      </section>
+
+      <section class="card shadow-soft p-4 mb-24">
+        <div class="text-sm font-medium mb-3">Configurações</div>
+        <div class="space-y-3 text-sm small-muted">
+          <div class="p-3 border rounded-md">Notificações</div>
+          <div class="p-3 border rounded-md">Horários de Energia</div>
+          <div class="p-3 border rounded-md">Metas Pessoais</div>
+          <div class="p-3 border rounded-md">Backup de Dados</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTÃO FLUTUANTE CENTRAL DO DESIGN -->
+    <div class="fixed bottom-10 left-1/2 transform -translate-x-1/2">
+      <button id="fab" class="h-14 w-14 rounded-full bg-gray-900 text-white text-2xl flex items-center justify-center shadow-xl">+</button>
+    </div>
+
+    <!-- NAVEGAÇÃO INFERIOR -->
+    <nav class="fixed bottom-0 left-0 w-full bg-white border-t">
+      <ul class="flex justify-around items-center bottom-nav">
+        <li class="flex-1 text-center py-3 cursor-pointer nav-item" data-target="home"> 
+          <div class="text-xs">Início</div>
+        </li>
+        <li class="flex-1 text-center py-3 cursor-pointer nav-item" data-target="habits"> 
+          <div class="text-xs">Hábitos</div>
+        </li>
+        <li class="flex-1 text-center py-3">
+          <div class="text-xs">&nbsp;</div>
+        </li>
+        <li class="flex-1 text-center py-3 cursor-pointer nav-item" data-target="insights"> 
+          <div class="text-xs">Insights</div>
+        </li>
+        <li class="flex-1 text-center py-3 cursor-pointer nav-item" data-target="profile"> 
+          <div class="text-xs">Perfil</div>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    // Navegação simples entre 'telas'
+    const screens = {
+      home: document.getElementById('screen-home'),
+      habits: document.getElementById('screen-habits'),
+      insights: document.getElementById('screen-insights'),
+      profile: document.getElementById('screen-profile')
+    };
+
+    function showScreen(name){
+      Object.values(screens).forEach(s => s.classList.add('hidden'));
+      screens[name].classList.remove('hidden');
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', ()=>{
+        const target = item.getAttribute('data-target');
+        showScreen(target);
+      })
+    });
+
+    // FAB abre modal simples de adicionar
+    const fab = document.getElementById('fab');
+    fab.addEventListener('click', ()=>{
+      alert('Abrir fluxo de adicionar (novo hábito / tarefa / registro de energia)');
+    });
+  </script>
+</body>
+</html>
